@@ -1,0 +1,443 @@
+---
+import MainGridLayout from "@layouts/MainGridLayout.astro";
+
+// 单页内容文案（下载中心专用，非组件 i18n copy）
+const VER = "3.0.0-beta.1";
+const DIR = "/assets/downloads/jyukiller/";
+const FILES = [
+	{
+		name: `JiYuKiller-${VER}-setup-x64.exe`,
+		size: "2.06 MB",
+		title: "安装版 · 64 位",
+		desc: "推荐。向导安装：选择目录 / 开始菜单 / 桌面快捷方式 / 开机自启 / 卸载项 / 防火墙规则",
+		arch: "x64",
+	},
+	{
+		name: `JiYuKiller-${VER}-setup-x86.exe`,
+		size: "2.06 MB",
+		title: "安装版 · 32 位",
+		desc: "老旧机房、32 位 Windows 用这个，功能一致",
+		arch: "x86",
+	},
+	{
+		name: `JiYuKiller-${VER}-portable-x64.exe`,
+		size: "2.06 MB",
+		title: "免安装版 · 64 位",
+		desc: "双击即用，自解压到 %LOCALAPPDATA%\\JiYuKiller，不写注册表、不留快捷方式",
+		arch: "x64",
+	},
+	{
+		name: `JiYuKiller-${VER}-portable-x86.exe`,
+		size: "2.06 MB",
+		title: "免安装版 · 32 位",
+		desc: "同上，32 位系统使用",
+		arch: "x86",
+	},
+];
+
+// 镜像线路
+const MIRRORS = [
+	{ id: "github", name: "GitHub 原链", prefix: "https://github.com/Rb9-1376/JiYuKiller/releases/download/v3.0.0-beta.1/", note: "官方源，国内通常很慢" },
+	{ id: "ghfast", name: "ghfast.top", prefix: "https://ghfast.top/https://github.com/Rb9-1376/JiYuKiller/releases/download/v3.0.0-beta.1/", note: "公共加速，免登录" },
+	{ id: "ghproxy", name: "gh-proxy.com", prefix: "https://gh-proxy.com/https://github.com/Rb9-1376/JiYuKiller/releases/download/v3.0.0-beta.1/", note: "公共加速，免登录" },
+	{ id: "ghpnet", name: "ghproxy.net", prefix: "https://ghproxy.net/https://github.com/Rb9-1376/JiYuKiller/releases/download/v3.0.0-beta.1/", note: "公共加速，免登录" },
+];
+
+const pageTitle = "JiYuKiller 机房工具箱 · 下载中心";
+const pageDesc =
+	"极域电子教室 / 机房小助手 / 传奇电子教室 / 联想云教室 四合一机房工具箱下载，多线路自动优选、分片加速、SHA256 校验，机房内网也能高速下载。";
+---
+
+<MainGridLayout title={pageTitle} description={pageDesc}>
+	<div class="jyk-dl">
+		<header class="jyk-hero">
+			<img
+				class="jyk-logo"
+				src={`${DIR}icon-512.png`}
+				alt="JiYuKiller 图标"
+				width="120"
+				height="120"
+			/>
+			<div>
+				<h1>JiYuKiller 机房工具箱</h1>
+				<p class="jyk-sub">v{VER} · 测试版（Beta） · 作者 Rb9-1376</p>
+				<p class="jyk-sub2">
+					反极域控制 · 四软件密码 · 局域网扫描 · 批量远控 · 单文件分发
+				</p>
+			</div>
+		</header>
+
+		<section class="jyk-tips">
+			<strong>下载慢？</strong>
+			本页对同源直链做了实时测速，加载完会显示当前实测速度；若直链仍慢，点「下载线路」切换任意镜像，
+			或用底部的 <code>download-fast.ps1</code> 分片并发下载（8 线程，通常比浏览器单线程快 2–5 倍）。
+		</section>
+
+		<h2>一、选择版本</h2>
+		<div class="jyk-grid">
+			{FILES.map((f) => (
+				<article class="jyk-card">
+					<h3>{f.title}</h3>
+					<p class="jyk-name">{f.name}</p>
+					<p class="jyk-desc">{f.desc}</p>
+					<div class="jyk-row">
+						<span class="jyk-badge">{f.size}</span>
+						<span class="jyk-badge">{f.arch}</span>
+					</div>
+					<div class="jyk-row">
+						<a class="jyk-btn jyk-primary" href={DIR + f.name} download data-file={f.name}>
+							直接下载
+						</a>
+						<button class="jyk-btn" data-copy={DIR + f.name} type="button">
+							复制链接
+						</button>
+					</div>
+				</article>
+			))}
+		</div>
+
+		<h2>二、下载线路（可切换）</h2>
+		<div class="jyk-lines" id="jyk-lines">
+			<button class="jyk-line is-active" data-idx="-1" type="button">
+				<span class="jyk-line-name">本站直链（推荐）</span>
+				<span class="jyk-line-speed" id="jyk-speed">测速中…</span>
+			</button>
+			{MIRRORS.map((m, i) => (
+				<button class="jyk-line" data-idx={i} type="button">
+					<span class="jyk-line-name">{m.name}</span>
+					<span class="jyk-line-speed" data-probe={m.prefix}>
+						探测中…
+					</span>
+				</button>
+			))}
+		</div>
+		<p class="jyk-hint" id="jyk-hint">
+			当前使用：本站直链（Vercel 边缘节点 + 长缓存，国内通常 1–10 MB/s）
+		</p>
+
+		<h2>三、机房批量部署</h2>
+		<pre class="jyk-code"><code>REM 1) 一台机器下载后放共享目录，其它机器从这里装（内网千兆秒装）
+JiYuKiller-{VER}-setup-x64.exe --silent
+
+REM 2) 静默安装到默认目录 Program Files\JiYuKiller（支持 JYK_INSTALL_DIR 指定目录）
+JiYuKiller-{VER}-setup-x64.exe --silent
+
+REM 3) 卸载
+"C:\Program Files\JiYuKiller\JiYuKiller.exe" --uninstall</code></pre>
+		<p class="jyk-hint">
+			机房带宽被几十台机器同时下载打满时，最省时间的做法是：<b>只让一台机器联网下载</b>，
+			放到教师机共享目录，其余机器走内网 SMB 拷贝（速度取决于交换机，通常 80–110 MB/s）。
+		</p>
+
+		<h2>四、分片加速下载脚本</h2>
+		<p class="jyk-hint">
+			单线程被限速或高延迟链路下，用这个脚本开 8 个 Range 分片并发拉取，下完自动合并并校验 SHA256。
+		</p>
+		<p class="jyk-row">
+			<a class="jyk-btn jyk-primary" href={`${DIR}download-fast.ps1`} download>
+				下载 download-fast.ps1
+			</a>
+			<a class="jyk-btn" href={`${DIR}SHA256SUMS.txt`} download>
+				下载 SHA256SUMS.txt
+			</a>
+		</p>
+
+		<h2>五、校验与安全提示</h2>
+		<p class="jyk-hint">
+			下载后建议核对哈希（PowerShell）：
+			<code>Get-FileHash .\JiYuKiller-{VER}-setup-x64.exe -Algorithm SHA256</code>，与
+			<a href={`${DIR}SHA256SUMS.txt`} download>SHA256SUMS.txt</a> 比对一致再运行。
+		</p>
+		<p class="jyk-hint jyk-warn">
+			⚠ 本软件仅供<b>已获授权</b>的机房运维与网络安全教学测试环境使用。禁止未授权扫描/控制他人电脑、
+			冒用教师身份干扰教学、向他人设备投放程序、窥屏窃密或考试作弊。程序首次启动会强制确认免责声明。
+		</p>
+		<p class="jyk-hint">
+			GitHub 源码与 Release：
+			<a href="https://github.com/Rb9-1376/JiYuKiller" target="_blank" rel="noopener">
+				Rb9-1376/JiYuKiller
+			</a>
+		</p>
+	</div>
+
+	<script>
+		const DIR = "/assets/downloads/jyukiller/";
+		const SAMPLE = "JiYuKiller-3.0.0-beta.1-setup-x64.exe";
+
+		async function measure(url: string): Promise<number> {
+			let best = 0;
+			for (let i = 0; i < 2; i++) {
+				const t0 = performance.now();
+				try {
+					const r = await fetch(url, {
+						headers: { Range: "bytes=0-786431" },
+						cache: "no-store",
+					});
+					const buf = await r.arrayBuffer();
+					const dt = (performance.now() - t0) / 1000;
+					if (dt > 0.05 && buf.byteLength > 0) {
+						const mbps = buf.byteLength / 1048576 / dt;
+						if (mbps > best) best = mbps;
+					}
+				} catch {
+					/* ignore */
+				}
+			}
+			return best;
+		}
+
+		async function probe(prefix: string): Promise<number> {
+			const t0 = performance.now();
+			try {
+				await fetch(prefix + SAMPLE, {
+					method: "HEAD",
+					mode: "no-cors",
+					cache: "no-store",
+				});
+				return Math.round(performance.now() - t0);
+			} catch {
+				return -1;
+			}
+		}
+
+		let mirrorPrefix = "";
+		const lines = document.getElementById("jyk-lines");
+		const hint = document.getElementById("jyk-hint");
+		const speedEl = document.getElementById("jyk-speed");
+
+		function applyPrefix() {
+			document.querySelectorAll<HTMLAnchorElement>("a.jyk-btn[data-file]").forEach((a) => {
+				const f = a.getAttribute("data-file") || "";
+				a.setAttribute("href", (mirrorPrefix || DIR) + f);
+			});
+		}
+
+		lines?.addEventListener("click", (ev) => {
+			const btn = (ev.target as HTMLElement | null)?.closest<HTMLElement>(".jyk-line");
+			if (!btn) return;
+			lines.querySelectorAll(".jyk-line").forEach((n) => n.classList.remove("is-active"));
+			btn.classList.add("is-active");
+			const idx = Number(btn.dataset.idx || "-1");
+			const name = btn.querySelector(".jyk-line-name")?.textContent || "";
+			if (idx < 0) {
+				mirrorPrefix = "";
+				if (hint) hint.textContent = "当前使用：本站直链（Vercel 边缘节点 + 长缓存）";
+			} else {
+				const el = btn.querySelector<HTMLElement>("[data-probe]");
+				mirrorPrefix = el?.dataset?.probe || "";
+				if (hint) hint.textContent = "当前使用镜像：" + name + "（公共加速，速度视网络情况）";
+			}
+			applyPrefix();
+		});
+
+		(async () => {
+			const mbps = await measure(DIR + SAMPLE);
+			if (speedEl) {
+				speedEl.textContent =
+					mbps > 0 ? mbps.toFixed(2) + " MB/s（实测）" : "测速失败，建议换镜像";
+			}
+			for (const n of document.querySelectorAll<HTMLElement>("[data-probe]")) {
+				const ms = await probe(n.dataset.probe || "");
+				n.textContent = ms < 0 ? "不可连" : ms + " ms";
+			}
+		})();
+
+		document.addEventListener("click", async (ev) => {
+			const btn = (ev.target as HTMLElement | null)?.closest<HTMLElement>("[data-copy]");
+			if (!btn) return;
+			const rel = btn.dataset.copy || "";
+			const url = new URL(rel, location.origin).toString();
+			try {
+				await navigator.clipboard.writeText(url);
+				const old = btn.textContent;
+				btn.textContent = "已复制";
+				setTimeout(() => {
+					btn.textContent = old;
+				}, 1200);
+			} catch {
+				btn.textContent = "复制失败";
+			}
+		});
+	</script>
+
+	<style>
+		.jyk-dl {
+			max-width: 900px;
+			margin: 0 auto;
+			padding: 8px 0 48px;
+			color: var(--on-surface, #1b1b1f);
+		}
+		.jyk-hero {
+			display: flex;
+			gap: 20px;
+			align-items: center;
+			flex-wrap: wrap;
+			padding: 20px;
+			border-radius: 20px;
+			background: var(--surface-container-high, #eef0f6);
+			margin-bottom: 18px;
+		}
+		.jyk-logo {
+			border-radius: 22px;
+			background: #fff;
+			box-shadow: 0 6px 20px rgb(0 0 0 / 12%);
+		}
+		.jyk-hero h1 {
+			margin: 0 0 6px;
+			font-size: 1.9rem;
+			line-height: 1.2;
+		}
+		.jyk-sub {
+			margin: 0;
+			font-weight: 600;
+			color: var(--primary, #4f5bd5);
+		}
+		.jyk-sub2 {
+			margin: 6px 0 0;
+			opacity: 0.78;
+			font-size: 0.94rem;
+		}
+		.jyk-tips {
+			padding: 14px 16px;
+			border-left: 4px solid var(--primary, #4f5bd5);
+			background: var(--surface-container, #f5f6fa);
+			border-radius: 12px;
+			font-size: 0.94rem;
+			line-height: 1.75;
+		}
+		.jyk-dl h2 {
+			margin: 30px 0 12px;
+			font-size: 1.24rem;
+		}
+		.jyk-grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+			gap: 14px;
+		}
+		.jyk-card {
+			padding: 16px;
+			border-radius: 16px;
+			background: var(--surface-container-low, #fbfbfe);
+			border: 1px solid var(--outline-variant, #dcdfe8);
+			display: flex;
+			flex-direction: column;
+			gap: 8px;
+		}
+		.jyk-card h3 {
+			margin: 0;
+			font-size: 1.02rem;
+		}
+		.jyk-name {
+			margin: 0;
+			font-family: ui-monospace, Consolas, monospace;
+			font-size: 0.78rem;
+			opacity: 0.72;
+			word-break: break-all;
+		}
+		.jyk-desc {
+			margin: 0;
+			font-size: 0.85rem;
+			line-height: 1.65;
+			opacity: 0.86;
+			flex: 1;
+		}
+		.jyk-row {
+			display: flex;
+			gap: 8px;
+			flex-wrap: wrap;
+			align-items: center;
+		}
+		.jyk-badge {
+			font-size: 0.74rem;
+			padding: 2px 8px;
+			border-radius: 999px;
+			background: var(--secondary-container, #e3e6f5);
+			color: var(--on-secondary-container, #23263a);
+		}
+		.jyk-btn {
+			display: inline-flex;
+			align-items: center;
+			gap: 6px;
+			padding: 9px 14px;
+			border-radius: 12px;
+			border: 1px solid var(--outline-variant, #dcdfe8);
+			background: var(--surface-container-high, #eef0f6);
+			color: inherit;
+			font-size: 0.88rem;
+			font-weight: 600;
+			cursor: pointer;
+			text-decoration: none;
+			transition: transform 0.15s ease, box-shadow 0.15s ease;
+		}
+		.jyk-btn:hover {
+			transform: translateY(-1px);
+			box-shadow: 0 4px 14px rgb(0 0 0 / 10%);
+		}
+		.jyk-primary {
+			background: var(--primary, #4f5bd5);
+			border-color: var(--primary, #4f5bd5);
+			color: var(--on-primary, #fff);
+		}
+		.jyk-lines {
+			display: flex;
+			gap: 10px;
+			flex-wrap: wrap;
+		}
+		.jyk-line {
+			display: flex;
+			flex-direction: column;
+			gap: 3px;
+			padding: 10px 14px;
+			border-radius: 14px;
+			border: 1px solid var(--outline-variant, #dcdfe8);
+			background: var(--surface-container-low, #fbfbfe);
+			cursor: pointer;
+			text-align: left;
+			color: inherit;
+			min-width: 150px;
+		}
+		.jyk-line.is-active {
+			border-color: var(--primary, #4f5bd5);
+			box-shadow: 0 0 0 2px var(--primary-container, #dfe2ff) inset;
+		}
+		.jyk-line-name {
+			font-weight: 700;
+			font-size: 0.88rem;
+		}
+		.jyk-line-speed {
+			font-size: 0.76rem;
+			opacity: 0.75;
+			font-family: ui-monospace, Consolas, monospace;
+		}
+		.jyk-hint {
+			font-size: 0.86rem;
+			line-height: 1.8;
+			opacity: 0.88;
+		}
+		.jyk-warn {
+			border-left: 4px solid #d93025;
+			background: rgb(217 48 37 / 8%);
+			padding: 10px 14px;
+			border-radius: 10px;
+			opacity: 1;
+		}
+		.jyk-code {
+			overflow-x: auto;
+			padding: 14px 16px;
+			border-radius: 12px;
+			background: #1f2230;
+			color: #e7e9f5;
+			font-size: 0.82rem;
+			line-height: 1.7;
+		}
+		@media (max-width: 640px) {
+			.jyk-hero h1 {
+				font-size: 1.45rem;
+			}
+			.jyk-logo {
+				width: 84px;
+				height: 84px;
+			}
+		}
+	</style>
+</MainGridLayout>
