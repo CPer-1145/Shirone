@@ -1,7 +1,7 @@
 {
 	"headers": [
 		{
-			"source": "/assets/downloads/jyukiller/(.*\\.exe)",
+			"source": "/assets/downloads/jyukiller/(.*\\.(exe|zip))",
 			"headers": [
 				{
 					"key": "Cache-Control",
@@ -14,6 +14,40 @@
 				{
 					"key": "X-Content-Type-Options",
 					"value": "nosniff"
+				}
+			]
+		},
+		{
+			"source": "/assets/downloads/jyukiller/(.*\\.ps1)",
+			"headers": [
+				{
+					"key": "Content-Type",
+					"value": "text/plain; charset=utf-8"
+				},
+				{
+					"key": "Cache-Control",
+					"value": "public, max-age=600"
+				},
+				{
+					"key": "X-Content-Type-Options",
+					"value": "nosniff"
+				}
+			]
+		},
+		{
+			"source": "/assets/downloads/jyukiller/(.*\\.bat)",
+			"headers": [
+				{
+					"key": "Content-Type",
+					"value": "application/octet-stream"
+				},
+				{
+					"key": "Content-Disposition",
+					"value": "attachment"
+				},
+				{
+					"key": "Cache-Control",
+					"value": "public, max-age=600"
 				}
 			]
 		},

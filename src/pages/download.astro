@@ -35,6 +35,38 @@ const FILES = [
 	},
 ];
 
+// 免 exe・免重启的脚本套件（S 模式 / 还原卡机房专用）
+const SCRIPTS = [
+	{
+		name: "JiYuKiller-Live.bat",
+		size: "911 B",
+		title: "双击即用（推荐）",
+		desc: "双击自动提权并打开图形界面：环境体检 / 本机防御 / 密码 / 扫描 / 极域指令，5 个页签",
+		tag: "启动器",
+	},
+	{
+		name: "JiYuKiller-Live.ps1",
+		size: "60 KB",
+		title: "全部功能本体",
+		desc: "纯 PowerShell，不落地 exe、不改系统、不重启；也可以命令行 -Action scan / shutdown 直接跑",
+		tag: "主脚本",
+	},
+	{
+		name: "JiYuKiller-SMode-Live-v1.0.0.zip",
+		size: "47 KB",
+		title: "打包下载（含文档）",
+		desc: "上面的脚本 + 自检脚本 + 两份说明文档 + LICENSE，整个目录拷到 U 盘就能用",
+		tag: "整包",
+	},
+	{
+		name: "Test-JiYuKiller-Live.ps1",
+		size: "17 KB",
+		title: "自检脚本（103 项）",
+		desc: "不信任现成脚本？自己跑一遍：语法、密码基准、极域包逐字节、UDP 回环、防御链路全验证",
+		tag: "可验证",
+	},
+];
+
 // 镜像线路
 const MIRRORS = [
 	{ id: "github", name: "GitHub 原链", prefix: "https://github.com/Rb9-1376/JiYuKiller/releases/download/v3.0.0-beta.1/", note: "官方源，国内通常很慢" },
@@ -142,7 +174,62 @@ REM 3) 卸载
 			</a>
 		</p>
 
-		<h2>五、校验与安全提示</h2>
+		<h2>五、S 模式 / 还原卡机房：免 exe・免重启</h2>
+		<p class="jyk-hint">
+			机房电脑开着 <b>S 模式</b>、装了<b>还原卡/冰点</b>、<b>重启就回滚</b>、装不了任何 exe ——
+			主程序在这类机器上根本跑不起来。这套脚本用系统自带的 PowerShell 干活：
+			<b>不落地 exe、不改系统策略、不重启</b>，双击就跑，重启被还原了下次再跑一遍即可。
+		</p>
+		<div class="jyk-grid">
+			{SCRIPTS.map((s) => (
+				<article class="jyk-card">
+					<h3>{s.title}</h3>
+					<p class="jyk-name">{s.name}</p>
+					<p class="jyk-desc">{s.desc}</p>
+					<div class="jyk-row">
+						<span class="jyk-badge">{s.size}</span>
+						<span class="jyk-badge">{s.tag}</span>
+					</div>
+					<div class="jyk-row">
+						<a class="jyk-btn jyk-primary" href={DIR + s.name} download data-file={s.name}>
+							下载
+						</a>
+						<button class="jyk-btn" data-copy={DIR + s.name} type="button">
+							复制链接
+						</button>
+					</div>
+				</article>
+			))}
+		</div>
+		<pre class="jyk-code"><code>REM 1) 双击（自动提权，打开 5 页签图形界面）
+JiYuKiller-Live.bat
+
+REM 2) 只体检 / 预演 / 本机防御 / 密码 / 扫描
+JiYuKiller-Live.bat -Action env
+JiYuKiller-Live.bat -Action defense -DryRun
+JiYuKiller-Live.bat -Action defense
+JiYuKiller-Live.bat -Action pwd
+
+REM 3) 全班关机：在你自己那台普通电脑上跑，机房机器什么都不用装
+JiYuKiller-Live.bat -Action scan
+JiYuKiller-Live.bat -Action shutdown -TeacherIp 192.168.1.10 -Targets 192.168.1.101-160 -Countdown 3</code></pre>
+		<p class="jyk-hint">
+			<b>为什么这条路可行：</b>S 模式拦的是"执行第三方 PE 文件"，而
+			<code>.ps1</code> 不是 PE，<code>Add-Type</code> 是在内存里编译也不产生 exe；
+			改策略+重启那条路在还原卡机房会被整盘回滚，所以换成"当场生效、不落地"的做法。
+			目标机器连脚本都不用装 —— UDP 4705 的关机指令是<b>被动接收</b>的。
+		</p>
+		<p class="jyk-hint jyk-warn">
+			⚠ 如果 S 模式把 PowerShell 压到 <code>ConstrainedLanguage</code>（禁用 Add-Type 与 .NET 网络类型），
+			脚本会主动识别并提示：本机只保留 <code>env / defense / pwd</code>，
+			扫描与关机指令改到一台普通 Windows 电脑上跑。不会假装能用。
+		</p>
+		<p class="jyk-hint">
+			更细的原理、三种部署方式（U 盘 / 网络共享 / 教师机常驻）、参数表与 103 项测试证据，见文章
+			<a href="/posts/why-jyukiller-scripts/">《为什么我要写这些脚本》</a>。
+		</p>
+
+		<h2>六、校验与安全提示</h2>
 		<p class="jyk-hint">
 			下载后建议核对哈希（PowerShell）：
 			<code>Get-FileHash .\JiYuKiller-{VER}-setup-x64.exe -Algorithm SHA256</code>，与
