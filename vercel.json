@@ -1,4 +1,16 @@
 {
+	"redirects": [
+		{
+			"source": "/posts/why-jyukiller-scripts",
+			"destination": "/posts/jyukiller-v3/",
+			"permanent": true
+		},
+		{
+			"source": "/posts/why-jyukiller-scripts/",
+			"destination": "/posts/jyukiller-v3/",
+			"permanent": true
+		}
+	],
 	"headers": [
 		{
 			"source": "/assets/downloads/jyukiller/(.*\\.(exe|zip))",
