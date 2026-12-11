@@ -1,5 +1,5 @@
 ---
-title: JiYuKiller 机房工具箱 v3.0 测试版 —— 反极域 · 密码 · 扫描 · 远控
+title: JiYuKiller 机房工具箱 v3.2 测试版 —— 反极域 · 密码 · 扫描 · 远控
 published: 2026-12-06
 description: 把极域电子教室、机房小助手、传奇电子教室、联想云教室四款机房软件合成一个工具箱：本机解控、四软件密码、局域网扫描、批量关机/远控、单文件安装包与免安装版，x64/x86 双架构。文末还附一套「S 模式 + 还原卡」机房专用的免 exe・免重启 PowerShell 脚本，以及机房高速下载方案。
 image: ./Images/JiYuKiller-icon.png
@@ -22,7 +22,7 @@ lang: zh_CN
 > 学校机房预装的那几款软件，终于有一个统一的操作台了。
 > **把单向的「被控制」，变成双向的「可见、可控、可退出」。**
 
-![version](https://img.shields.io/badge/version-3.0.0--beta.1-4f8cff)
+![version](https://img.shields.io/badge/version-3.2.0-4f8cff)
 ![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%20x64%20%7C%20x86-2ea043)
 ![dotnet](https://img.shields.io/badge/.NET-10%20Desktop%20Runtime-512bd4)
 ![license](https://img.shields.io/badge/license-非商业-blue)
@@ -36,7 +36,7 @@ JiYuKiller 是我在做机房运维时一点点攒出来的工具。起点很简
 
 - [下载中心（多线路 + 实测速度）](/download/)
 - 源码仓库：[Rb9-1376/JiYuKiller](https://github.com/Rb9-1376/JiYuKiller)
-- 当前版本：`v3.0.0-beta.1`（测试版）
+- 当前版本：`v3.2.0`（测试版）
 - 附加脚本：`JiYuKiller-Live.bat` / `JiYuKiller-Live.ps1` / 整包 zip（免 exe、免重启）
 :::
 
@@ -82,16 +82,17 @@ JiYuKiller 把它们的**解除能力、口令信息、通信协议**放进同�
 
 | 版本 | 文件名 | 适用 |
 | --- | --- | --- |
-| 安装版 x64 | `JiYuKiller-3.0.0-beta.1-setup-x64.exe`（2.06 MB） | 推荐，向导安装 |
-| 安装版 x86 | `JiYuKiller-3.0.0-beta.1-setup-x86.exe`（2.06 MB） | 32 位老机房 |
-| 免安装 x64 | `JiYuKiller-3.0.0-beta.1-portable-x64.exe`（2.06 MB） | 双击即用，不写注册表 |
-| 免安装 x86 | `JiYuKiller-3.0.0-beta.1-portable-x86.exe`（2.06 MB） | 同上，32 位 |
+| 安装版 x64 | `JiYuKiller-3.2.0-setup-x64.exe`（2.01 MB） | 推荐，向导安装 |
+| 安装版 x86 | `JiYuKiller-3.2.0-setup-x86.exe`（2.01 MB） | 32 位老机房 |
+| 免安装 x64 | `JiYuKiller-3.2.0-portable-x64.exe`（2.01 MB） | 双击即用，不写注册表 |
+| 免安装 x86 | `JiYuKiller-3.2.0-portable-x86.exe`（2.01 MB） | 同上，32 位 |
+| S 模式套装 | `JiYuKiller-SMode-Live-v3.2.0.zip`（48 KB） | 免 exe、免重启：脚本 + 自检 + 两份文档 + LICENSE |
 
 :::tip[机房批量部署：别让 40 台机器同时下]
 1. **一台机器**下载（走博客 CDN，通常 1–10 MB/s）
 2. 放到教师机共享目录
 3. 其余机器走内网 SMB 拷贝（千兆交换机能到 80–110 MB/s，40 台几分钟搞定）
-4. 静默安装：`JiYuKiller-3.0.0-beta.1-setup-x64.exe --silent`
+4. 静默安装：`JiYuKiller-3.2.0-setup-x64.exe --silent`
 5. 卸载：`"C:\Program Files\JiYuKiller\JiYuKiller.exe" --uninstall`
 :::
 
@@ -246,11 +247,11 @@ JiYuKiller-Live.bat -Action pwd -Date 2026-12-05 -Ascii 65
 
 > 还原卡会回滚"本机改动"，但不会阻止你**当场使用**。用一次 → 回滚 → 下次再用一次，这就是机房的正常姿势。
 
-## 七、测试：73 项主程序自检 + 103 项脚本自检
+## 七、测试：89 项主程序自检 + 103 项脚本自检
 
 ### 主程序
 
-- 自检 **73 项 / 0 失败**：密码算法、DES 纯 C# 实现、极域包布局、假教师端 loopback、Agent 端到端、Mythland 协议、DHCP/PXE/TFTP 回环、SMB 探测
+- 自检 **89 项 / 0 失败**：密码算法、DES 纯 C# 实现、极域包布局、假教师端 loopback、Agent 端到端、Mythland 协议、DHCP/PXE/TFTP 回环、SMB 探测，以及 v3.2 新增的进程级操作 / 策略解禁 / 助手随机名 / 容器式窗口化 17 项
 - 屏幕控制实证：Agent 路 314,942 B 单帧、极域 UMSP 路 337,466 B 单帧，双路都能还原出对端真实桌面
 - 单文件打包：4 个变体（安装/免安装 × x64/x86），`--silent` 静默安装、`--launch` 启动、`--uninstall` 卸载全链路实测
 
@@ -292,7 +293,28 @@ powershell -ExecutionPolicy Bypass -File Test-JiYuKiller-Live.ps1
 
 我写这些，解决的是"站在机房那台机器前，你什么都干不了"的窘境。工具只是把手，用的人得知道边界。
 
-## 九、免责声明
+## 九、更新公告
+
+### v3.2.0（2026-12-11）
+
+这次把 12 月 11 日逆向 Z 盘那批「机房专用工具」得到的结论全部落了地，主程序与 S 模式脚本**同步升到 3.2.0**。
+
+| 更新 | 说明 |
+| --- | --- |
+| **容器式窗口化**（重写） | 以前只是改窗口样式（去 `WS_POPUP`），窗口管理器常把它重新当顶层窗口挂回桌面，一刷新就弹回全屏。现在照教师端工具的做法：原窗口改 `WS_CHILD` → `SetParent` 挂进自建容器窗口，再拉满容器。可拖动、可缩放，关掉容器即还原。自测 9 项全绿 |
+| **键鼠钩子自愈** | 参考同类工具的行为，低级键盘钩子每 500 ms 重装一次，防止被系统悄悄卸掉；守护线程也从 1.5 s 收紧到 500 ms |
+| **12 项进程级解除** | 逐线程强杀 `StudentMain`、挂起/恢复、卸驱动 hook、`TDNetFilter` 解除限网、软解 U 盘（可还原）、本窗口防截屏、解除键鼠驱动锁（`TDKeybd`）、开/关远程桌面、隐藏桌面、杀「机房助手」随机名进程 |
+| **策略解禁** | 放开 `DisableRegistryTools` / `DisableTaskMgr` / `NoViewContextMenu`，恢复 USB 存储，删除 `Scancode Map` 键位屏蔽 |
+| **自检 89 项** | 新增「进程级操作 / 策略解禁 / 助手随机名 / 窗口化」一组 17 项断言，全绿 |
+| **S 模式脚本 3.2.0** | `JiYuKiller-Live.ps1` 同步：新增「容器式窗口化」「还原容器窗口」「解开常见限制」三个按钮，`-Action defense` 一并生效；自检仍 103 项全绿 |
+
+下载包全部换成 `3.2.0`，旧版 `3.0.0-beta.1` 与脚本 `v1.0.0.zip` 已下线。
+
+### v3.0.0-beta.1（2026-12-06）
+
+首个公开测试版：13 个页签、四款软件覆盖、单文件安装包（x64/x86）、S 模式免 exe 脚本套件。
+
+## 十、免责声明
 
 > 本项目仅供**学习交流、技术研究、网络安全教学、自有设备运维自检**使用。
 > 禁止用于未授权扫描/控制他人电脑与网络、冒用教师身份干扰教学、向他人设备投放程序、窥屏窃密、考试作弊或任何违法用途。

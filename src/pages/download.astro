@@ -2,33 +2,33 @@
 import MainGridLayout from "@layouts/MainGridLayout.astro";
 
 // 单页内容文案（下载中心专用，非组件 i18n copy）
-const VER = "3.0.0-beta.1";
+const VER = "3.2.0";
 const DIR = "/assets/downloads/jyukiller/";
 const FILES = [
 	{
 		name: `JiYuKiller-${VER}-setup-x64.exe`,
-		size: "2.06 MB",
+		size: "2.01 MB",
 		title: "安装版 · 64 位",
 		desc: "推荐。向导安装：选择目录 / 开始菜单 / 桌面快捷方式 / 开机自启 / 卸载项 / 防火墙规则",
 		arch: "x64",
 	},
 	{
 		name: `JiYuKiller-${VER}-setup-x86.exe`,
-		size: "2.06 MB",
+		size: "2.01 MB",
 		title: "安装版 · 32 位",
 		desc: "老旧机房、32 位 Windows 用这个，功能一致",
 		arch: "x86",
 	},
 	{
 		name: `JiYuKiller-${VER}-portable-x64.exe`,
-		size: "2.06 MB",
+		size: "2.01 MB",
 		title: "免安装版 · 64 位",
 		desc: "双击即用，自解压到 %LOCALAPPDATA%\\JiYuKiller，不写注册表、不留快捷方式",
 		arch: "x64",
 	},
 	{
 		name: `JiYuKiller-${VER}-portable-x86.exe`,
-		size: "2.06 MB",
+		size: "2.01 MB",
 		title: "免安装版 · 32 位",
 		desc: "同上，32 位系统使用",
 		arch: "x86",
@@ -46,14 +46,14 @@ const SCRIPTS = [
 	},
 	{
 		name: "JiYuKiller-Live.ps1",
-		size: "60 KB",
+		size: "67 KB",
 		title: "全部功能本体",
-		desc: "纯 PowerShell，不落地 exe、不改系统、不重启；也可以命令行 -Action scan / shutdown 直接跑",
+		desc: "纯 PowerShell，不落地 exe、不改系统、不重启；v3.2 新增容器式窗口化与解开常见限制，也可以命令行 -Action scan / shutdown 直接跑",
 		tag: "主脚本",
 	},
 	{
-		name: "JiYuKiller-SMode-Live-v1.0.0.zip",
-		size: "47 KB",
+		name: "JiYuKiller-SMode-Live-v3.2.0.zip",
+		size: "48 KB",
 		title: "打包下载（含文档）",
 		desc: "上面的脚本 + 自检脚本 + 两份说明文档 + LICENSE，整个目录拷到 U 盘就能用",
 		tag: "整包",
@@ -69,10 +69,10 @@ const SCRIPTS = [
 
 // 镜像线路
 const MIRRORS = [
-	{ id: "github", name: "GitHub 原链", prefix: "https://github.com/Rb9-1376/JiYuKiller/releases/download/v3.0.0-beta.1/", note: "官方源，国内通常很慢" },
-	{ id: "ghfast", name: "ghfast.top", prefix: "https://ghfast.top/https://github.com/Rb9-1376/JiYuKiller/releases/download/v3.0.0-beta.1/", note: "公共加速，免登录" },
-	{ id: "ghproxy", name: "gh-proxy.com", prefix: "https://gh-proxy.com/https://github.com/Rb9-1376/JiYuKiller/releases/download/v3.0.0-beta.1/", note: "公共加速，免登录" },
-	{ id: "ghpnet", name: "ghproxy.net", prefix: "https://ghproxy.net/https://github.com/Rb9-1376/JiYuKiller/releases/download/v3.0.0-beta.1/", note: "公共加速，免登录" },
+	{ id: "github", name: "GitHub 原链", prefix: "https://github.com/Rb9-1376/JiYuKiller/releases/download/v3.2.0/", note: "官方源，国内通常很慢" },
+	{ id: "ghfast", name: "ghfast.top", prefix: "https://ghfast.top/https://github.com/Rb9-1376/JiYuKiller/releases/download/v3.2.0/", note: "公共加速，免登录" },
+	{ id: "ghproxy", name: "gh-proxy.com", prefix: "https://gh-proxy.com/https://github.com/Rb9-1376/JiYuKiller/releases/download/v3.2.0/", note: "公共加速，免登录" },
+	{ id: "ghpnet", name: "ghproxy.net", prefix: "https://ghproxy.net/https://github.com/Rb9-1376/JiYuKiller/releases/download/v3.2.0/", note: "公共加速，免登录" },
 ];
 
 const pageTitle = "JiYuKiller 机房工具箱 · 下载中心";
@@ -249,7 +249,7 @@ JiYuKiller-Live.bat -Action shutdown -TeacherIp 192.168.1.10 -Targets 192.168.1.
 
 	<script>
 		const DIR = "/assets/downloads/jyukiller/";
-		const SAMPLE = "JiYuKiller-3.0.0-beta.1-setup-x64.exe";
+		const SAMPLE = "JiYuKiller-3.2.0-setup-x64.exe";
 
 		async function measure(url: string): Promise<number> {
 			let best = 0;

@@ -1,7 +1,8 @@
-05c974e2ae1400dfbcffbfb9b253c0f611386aa9e7856794f9ed609cc5acce80  JiYuKiller-3.0.0-beta.1-portable-x64.exe
-e86f47e698719b1cfcd8c414ec488148e4ca31736bc1968067bec9e5199e102b  JiYuKiller-3.0.0-beta.1-portable-x86.exe
-63dcdf924d2e39fb0529818ec3fc95f4eb3a3315ba546c43dabece638094b247  JiYuKiller-3.0.0-beta.1-setup-x64.exe
-0cc713d5644c804a92d14de9294442620d9fefdc455f5429f5a249e3d88a3148  JiYuKiller-3.0.0-beta.1-setup-x86.exe
+5d9f6bb9c0a62ff5ca126fcaa90c56b6b908f8f655c03872dfae08ef97180beb  JiYuKiller-3.2.0-portable-x64.exe
+af1b71137c7f933faefebbae0719fe8dd802d94bb8b579feec43fdbf8712bf58  JiYuKiller-3.2.0-portable-x86.exe
+e4b55fc8e1e0d3917280f6aa338e2ef0d39c2103367a85a4a8db225369544a82  JiYuKiller-3.2.0-setup-x64.exe
+ed710403e361b3e752d62ff62f0d62d9d2b4c367525699dd21b4f01e26fe88d8  JiYuKiller-3.2.0-setup-x86.exe
 e0cb80a4cd3e4754378b244975a419b61d429f5eda288f23fd49c8d2d4248128  JiYuKiller-Live.bat
-e0aa21f8ccbe856cc4ad0d561e5fe8f560654cb6d90b066be1bd29e5904cf37d  JiYuKiller-Live.ps1
-34e8b2c93469c0bc7401a5b6da273d2328e800de9056ca2d00de7a92b37a9c70  JiYuKiller-SMode-Live-v1.0.0.zip
+16b36a9893ec034d9f510f2c6ea41ad0d569e474399e349b375a1b5bb0f389de  JiYuKiller-Live.ps1
+2ab9a6105f50aaa2d0d1d36b4a0ad53f8d172ddabe9fd4e48aab17ce7a09ae55  JiYuKiller-SMode-Live-v3.2.0.zip
+9f4fb33b759d20bec3cd320a5111157324d7d75e33cdec8f2c6b57eb7593fede  Test-JiYuKiller-Live.ps1
