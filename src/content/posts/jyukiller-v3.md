@@ -1,5 +1,5 @@
 ---
-title: JiYuKiller 机房工具箱 v3.2 测试版 —— 反极域 · 密码 · 扫描 · 远控
+title: JiYuKiller 机房工具箱 v3.3 测试版 —— 反极域 · 密码 · 扫描 · 远控
 published: 2026-12-06
 description: 把极域电子教室、机房小助手、传奇电子教室、联想云教室四款机房软件合成一个工具箱：本机解控、四软件密码、局域网扫描、批量关机/远控、单文件安装包与免安装版，x64/x86 双架构。文末还附一套「S 模式 + 还原卡」机房专用的免 exe・免重启 PowerShell 脚本，以及机房高速下载方案。
 image: ./Images/JiYuKiller-icon.png
@@ -22,7 +22,7 @@ lang: zh_CN
 > 学校机房预装的那几款软件，终于有一个统一的操作台了。
 > **把单向的「被控制」，变成双向的「可见、可控、可退出」。**
 
-![version](https://img.shields.io/badge/version-3.2.0-4f8cff)
+![version](https://img.shields.io/badge/version-3.3.0-4f8cff)
 ![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%20x64%20%7C%20x86-2ea043)
 ![dotnet](https://img.shields.io/badge/.NET-10%20Desktop%20Runtime-512bd4)
 ![license](https://img.shields.io/badge/license-非商业-blue)
@@ -36,7 +36,7 @@ JiYuKiller 是我在做机房运维时一点点攒出来的工具。起点很简
 
 - [下载中心（多线路 + 实测速度）](/download/)
 - 源码仓库：[Rb9-1376/JiYuKiller](https://github.com/Rb9-1376/JiYuKiller)
-- 当前版本：`v3.2.0`（测试版）
+- 当前版本：`v3.3.0`（测试版）
 - 附加脚本：`JiYuKiller-Live.bat` / `JiYuKiller-Live.ps1` / 整包 zip（免 exe、免重启）
 :::
 
@@ -82,17 +82,17 @@ JiYuKiller 把它们的**解除能力、口令信息、通信协议**放进同�
 
 | 版本 | 文件名 | 适用 |
 | --- | --- | --- |
-| 安装版 x64 | `JiYuKiller-3.2.0-setup-x64.exe`（2.01 MB） | 推荐，向导安装 |
-| 安装版 x86 | `JiYuKiller-3.2.0-setup-x86.exe`（2.01 MB） | 32 位老机房 |
-| 免安装 x64 | `JiYuKiller-3.2.0-portable-x64.exe`（2.01 MB） | 双击即用，不写注册表 |
-| 免安装 x86 | `JiYuKiller-3.2.0-portable-x86.exe`（2.01 MB） | 同上，32 位 |
-| S 模式套装 | `JiYuKiller-SMode-Live-v3.2.0.zip`（48 KB） | 免 exe、免重启：脚本 + 自检 + 两份文档 + LICENSE |
+| 安装版 x64 | `JiYuKiller-3.3.0-setup-x64.exe`（2.01 MB） | 推荐，向导安装 |
+| 安装版 x86 | `JiYuKiller-3.3.0-setup-x86.exe`（2.01 MB） | 32 位老机房 |
+| 免安装 x64 | `JiYuKiller-3.3.0-portable-x64.exe`（2.01 MB） | 双击即用，不写注册表 |
+| 免安装 x86 | `JiYuKiller-3.3.0-portable-x86.exe`（2.01 MB） | 同上，32 位 |
+| S 模式套装 | `JiYuKiller-SMode-Live-v3.3.0.zip`（49 KB） | 免 exe、免重启：脚本 + 自检 + 两份文档 + LICENSE |
 
 :::tip[机房批量部署：别让 40 台机器同时下]
 1. **一台机器**下载（走博客 CDN，通常 1–10 MB/s）
 2. 放到教师机共享目录
 3. 其余机器走内网 SMB 拷贝（千兆交换机能到 80–110 MB/s，40 台几分钟搞定）
-4. 静默安装：`JiYuKiller-3.2.0-setup-x64.exe --silent`
+4. 静默安装：`JiYuKiller-3.3.0-setup-x64.exe --silent`
 5. 卸载：`"C:\Program Files\JiYuKiller\JiYuKiller.exe" --uninstall`
 :::
 
@@ -247,11 +247,11 @@ JiYuKiller-Live.bat -Action pwd -Date 2026-12-05 -Ascii 65
 
 > 还原卡会回滚"本机改动"，但不会阻止你**当场使用**。用一次 → 回滚 → 下次再用一次，这就是机房的正常姿势。
 
-## 七、测试：89 项主程序自检 + 103 项脚本自检
+## 七、测试：102 项主程序自检 + 103 项脚本自检
 
 ### 主程序
 
-- 自检 **89 项 / 0 失败**：密码算法、DES 纯 C# 实现、极域包布局、假教师端 loopback、Agent 端到端、Mythland 协议、DHCP/PXE/TFTP 回环、SMB 探测，以及 v3.2 新增的进程级操作 / 策略解禁 / 助手随机名 / 容器式窗口化 17 项
+- 自检 **102 项 / 0 失败**：密码算法、DES 纯 C# 实现、极域包布局、假教师端 loopback、Agent 端到端、Mythland 协议、DHCP/PXE/TFTP 回环、SMB 探测，以及 v3.2 新增的进程级操作 / 策略解禁 / 助手随机名 / 容器式窗口化 17 项，以及 v3.3 新增的 Knock 学生端口令 / 局域网扫描 MAC 过滤 / SMB GBK 编码 / TeacherIp 兜底等 9 项
 - 屏幕控制实证：Agent 路 314,942 B 单帧、极域 UMSP 路 337,466 B 单帧，双路都能还原出对端真实桌面
 - 单文件打包：4 个变体（安装/免安装 × x64/x86），`--silent` 静默安装、`--launch` 启动、`--uninstall` 卸载全链路实测
 
@@ -294,6 +294,21 @@ powershell -ExecutionPolicy Bypass -File Test-JiYuKiller-Live.ps1
 我写这些，解决的是"站在机房那台机器前，你什么都干不了"的窘境。工具只是把手，用的人得知道边界。
 
 ## 九、更新公告
+
+### v3.3.0（2026-12-17）
+
+12 月 17 日把工具箱带进了真实机房：一台跑着极域 V6.0 2016 教师端的学生机，以及一台 Nezha 远程受控的教师机（`DESKTOP-67BJ5VG`）。**每一项能安全执行的功能都真机实跑了一遍**，凡是"表现不对"的都查到根因、改代码、重测到通过。主程序与 S 模式脚本同步升到 **3.3.0**。
+
+| 更新 | 说明 |
+| --- | --- |
+| **Knock 学生端口令解密修复** | 真机上 `Knock1`（112 字节）原先解出乱码——双密钥各作用在一个双字上，且没查 `e-Learning Class\Student`。改为两把密钥连续 XOR 同一个双字（等效 `0x150F0F15`）、步进 4，并补齐 `Student` / `V6.0` 注册表族。真机解出 `123456`，口令轮换后新值解出 `snfjzx`，证明算法与动态口令都对 |
+| **伪造消息空 IP 崩溃** | `jiyu <ip> msg` 抛 `FormatException` 直接退出：`FakeTeacherServer.TeacherIp` 默认空串。未配置时自动兜底本机 IPv4；同时不再把真教师机广播的 `OONC/CANC` 误当成"教师端在线" |
+| **局域网扫描三处失真** | ① `SendARP` 对未解析地址返回组播 MAC `01-00-5E-…` 被当存活，出现十几个幽灵主机 → 过滤组播/广播/全零；② 本机被跳过不出现在结果 → 本机带 MAC 入列；③ 反查主机名带 `.localdomain` → 只留首段。真机复测 4 台在线，无幽灵条目 |
+| **SMB 弱口令扫描假阴性** | .NET 10 默认不带 GBK 代码页，`SmbPwn` 取编码抛异常被吞，27 个口令 48ms 就报"未命中"。注册 `CodePagesEncodingProvider` 并给"全部 <3ms 返回"加告警；真机复测真正执行 `net use`（3.7 秒），结果如实为未命中 |
+| **真机渗透/远控实测** | 4806 预认证只读教师机 `C:\Windows\win.ini` 成功（92 字节）；教师机盲打 RCE 让教师机会话 1 弹出 10 个 `calc.exe`，`TeacherMain` 未崩溃（已清理）；Agent 在交互会话 1 截屏 19,423 B、2 fps 推流收到 6 帧；会话 0 因 Windows 隔离无法截屏，属系统限制 |
+| **自检 102 项** | 主程序自检从 89 增到 **102 项**，全绿；S 模式即时脚本同步 Knock 修复并升 3.3.0，自检 **103 项**全绿 |
+
+下载包全部换成 `3.3.0`（含 S 模式套装 `JiYuKiller-SMode-Live-v3.3.0.zip`），旧版 `3.2.0` 已下线。已知限制（SMB 横向三连因未命中口令未真机执行、破坏性的 `media-up` 未在真教师机运行、盲打 RCE 仅 2016 版实测）写在发布说明里。
 
 ### v3.2.0（2026-12-11）
 
