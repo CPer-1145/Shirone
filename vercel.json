@@ -76,5 +76,11 @@
 				}
 			]
 		}
+	],
+	"rewrites": [
+		{
+			"source": "/cdn/unlock-music-desktop/:file",
+			"destination": "https://github.com/Rb9-1376/unlock-music-desktop/releases/download/v2.2.0/:file"
+		}
 	]
 }
