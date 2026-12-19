@@ -61,7 +61,7 @@ v3.7.1 是 v3.7 系列的封版修订，同时补齐了从 v3.3 以来一直没�
 
 ![重置为114514后真实机房管理助手同样接受并退出成功](./Images/jyukiller-v371/reset-accepted.png)
 
-*点「重置为 114514」后重复真机流程：6 个掩码字符、原厂成功模态、状态关闭。最终测试把口令留在 `114514`。*
+*点「重置为 114514」后重复真机流程：6 个掩码字符、原厂成功模态、状态关闭。验收时记录到 `zz=5944217e9577a0857d4a`；成功后节点按原厂提示重启，随后助手服务恢复在线。后来巡检发现环境又有动作把它改写为新的 `zz`，这不是本工具持续运行回写，也提醒管理员：重启后应重新核验，不能假设口令永久固定。*
 
 测试期间原始有效口令 `admin123` 也通过原厂退出框实际验收。那次验收是在已知候选后用字典核验 `zz` 得到的，不是从 20 位摘要直接反算；对不在字典中的强随机口令，读取能力只能做到验证候选和利用可逆的 `n` 缓存。旧 7.x–9.98 的其他摘要算法不属于这条 10.2 流程。以上是受控环境口令，请勿在实际机房沿用。
 
@@ -110,7 +110,7 @@ v3.7.1 将总长改为 `28 + bodyLen`，按协议布局命令、参数和哨兵�
 
 - [主程序完整包 `JiYuKiller-3.7.1-win-x64.zip`](https://github.com/Rb9-1376/JiYuKiller/releases/download/v3.7.1/JiYuKiller-3.7.1-win-x64.zip)（80.9 MiB）：运行文件、完整图文手册、更新说明、真机报告、证据图、LICENSE，以及 `S模式/` 目录。
 - [独立 S 模式包 `JiYuKiller-S-Mode-3.7.1.zip`](https://github.com/Rb9-1376/JiYuKiller/releases/download/v3.7.1/JiYuKiller-S-Mode-3.7.1.zip)（49,968 字节）：GUI/命令脚本、133 项自检、退出 S 模式辅助脚本与文档。**版本与主程序同为 3.7.1**，不是旧博客里的 `v3.3.0 SMode-Live`。
-- [校验清单 SHA256SUMS.txt](https://github.com/Rb9-1376/JiYuKiller/releases/download/v3.7.1/SHA256SUMS.txt) · [详细发布说明](https://github.com/Rb9-1376/JiYuKiller/releases/download/v3.7.1/RELEASE-NOTES-v3.7.1.md) · [真机实战报告](https://github.com/Rb9-1376/JiYuKiller/blob/main/docs/真机实战报告-v3.7.1-S模式双端与运行库-2026-12-19.md)
+- [校验清单 SHA256SUMS.txt](https://github.com/Rb9-1376/JiYuKiller/releases/download/v3.7.1/SHA256SUMS.txt) · [详细发布说明](https://github.com/Rb9-1376/JiYuKiller/releases/download/v3.7.1/RELEASE-NOTES-v3.7.1.md) · 图文真机报告与截图随主程序完整包提供。
 
 下载中心已改成直接指向 **v3.7.1 GitHub Release**，不再把旧 3.3.0 的站内文件冒充新版。公共加速线路只是可选代理，不保证随时可用；每个文件卡会跟随所选线路。
 
