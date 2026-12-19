@@ -31,14 +31,14 @@ lang: zh_CN
 
 ## 一、下载：博客 CDN 入口
 
-博客端继续提供站内 **CDN 下载入口**；GitHub Release 保留官方源码、校验和与备用下载线路。
+博客端继续使用已有的 **公共 CDN 加速线路**（`gh-proxy.com`）分发 Release 资产；GitHub Release 保留官方源码、校验和与直连线路。公共镜像不承诺长期可用性，繁忙或失效时可切回官方源。
 
 | 架构 | 单文件便携版（推荐） | 绿色 ZIP |
 | --- | --- | --- |
-| 64 位 Windows | [下载 x64 便携版](https://www.691376.xyz/cdn/unlock-music-desktop/UnlockMusicDesktop-2.2.0-portable-x64.exe) · 173.79 MiB | [下载 x64 绿色包](https://www.691376.xyz/cdn/unlock-music-desktop/UnlockMusicDesktop-2.2.0-win-x64-green.zip) · 173.74 MiB |
-| 32 位 Windows | [下载 ia32 便携版](https://www.691376.xyz/cdn/unlock-music-desktop/UnlockMusicDesktop-2.2.0-portable-ia32.exe) · 128.68 MiB | [下载 ia32 绿色包](https://www.691376.xyz/cdn/unlock-music-desktop/UnlockMusicDesktop-2.2.0-win-ia32-green.zip) · 128.64 MiB |
+| 64 位 Windows | [下载 x64 便携版（CDN）](https://gh-proxy.com/https://github.com/Rb9-1376/unlock-music-desktop/releases/download/v2.2.0/UnlockMusicDesktop-2.2.0-portable-x64.exe) · 173.79 MiB | [下载 x64 绿色包（CDN）](https://gh-proxy.com/https://github.com/Rb9-1376/unlock-music-desktop/releases/download/v2.2.0/UnlockMusicDesktop-2.2.0-win-x64-green.zip) · 173.74 MiB |
+| 32 位 Windows | [下载 ia32 便携版（CDN）](https://gh-proxy.com/https://github.com/Rb9-1376/unlock-music-desktop/releases/download/v2.2.0/UnlockMusicDesktop-2.2.0-portable-ia32.exe) · 128.68 MiB | [下载 ia32 绿色包（CDN）](https://gh-proxy.com/https://github.com/Rb9-1376/unlock-music-desktop/releases/download/v2.2.0/UnlockMusicDesktop-2.2.0-win-ia32-green.zip) · 128.64 MiB |
 
-[SHA-256 校验清单](https://www.691376.xyz/cdn/unlock-music-desktop/SHA256SUMS.txt) · [备用：GitHub 官方线路](https://github.com/Rb9-1376/unlock-music-desktop/releases/tag/v2.2.0)
+[SHA-256 校验清单（CDN）](https://gh-proxy.com/https://github.com/Rb9-1376/unlock-music-desktop/releases/download/v2.2.0/SHA256SUMS.txt) · [GitHub 官方直连](https://github.com/Rb9-1376/unlock-music-desktop/releases/tag/v2.2.0)
 
 :::tip[第一次打开]
 绿色包解压后运行 `UnlockMusicDesktop.exe`，整个文件夹一起保留。单文件首次运行会在本机解包到版本化缓存，之后直接复用。未购买商业代码签名，SmartScreen 可能提示“未知发布者”；请核对 SHA-256。
