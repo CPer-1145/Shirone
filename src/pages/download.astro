@@ -2,77 +2,79 @@
 import MainGridLayout from "@layouts/MainGridLayout.astro";
 
 // 单页内容文案（下载中心专用，非组件 i18n copy）
-const VER = "3.3.0";
-const DIR = "/assets/downloads/jyukiller/";
+const VER = "3.7.1";
+const RELEASE = "https://github.com/Rb9-1376/JiYuKiller/releases/download/v3.7.1/";
+// 二进制统一走 GitHub Release，避免把 140MB+ 的自包含运行时重复塞进站点仓库。
+const DIR = RELEASE;
 const FILES = [
 	{
+		name: `JiYuKiller-${VER}-full-x64.exe`,
+		size: "145.1 MiB",
+		title: "全量自包含 · 64 位（无 .NET 首选）",
+		desc: "内含完整的 .NET 10 桌面运行时，不需要另装 .NET。适合没有运行库、离线安装的 64 位 Windows 10/11 机房。",
+		arch: "x64 · full",
+	},
+	{
+		name: `JiYuKiller-${VER}-full-x86.exe`,
+		size: "136.7 MiB",
+		title: "全量自包含 · 32 位",
+		desc: "内含 x86 运行时，供 32 位系统或确需 x86 进程的机器使用；自包含不等于启动更快。",
+		arch: "x86 · full",
+	},
+	{
 		name: `JiYuKiller-${VER}-setup-x64.exe`,
-		size: "2.01 MB",
-		title: "安装版 · 64 位",
-		desc: "推荐。向导安装：选择目录 / 开始菜单 / 桌面快捷方式 / 开机自启 / 卸载项 / 防火墙规则",
-		arch: "x64",
+		size: "20.9 MiB",
+		title: "轻量安装版 · 64 位",
+		desc: "约 21 MB，需要先安装对应架构的 .NET 10 Desktop Runtime。提供安装位置、开始菜单与卸载流程。",
+		arch: "x64 · setup",
 	},
 	{
 		name: `JiYuKiller-${VER}-setup-x86.exe`,
-		size: "2.01 MB",
-		title: "安装版 · 32 位",
-		desc: "老旧机房、32 位 Windows 用这个，功能一致",
-		arch: "x86",
+		size: "20.9 MiB",
+		title: "轻量安装版 · 32 位",
+		desc: "供 32 位 Windows 使用，仍需安装 x86 的 .NET 10 Desktop Runtime。",
+		arch: "x86 · setup",
 	},
 	{
 		name: `JiYuKiller-${VER}-portable-x64.exe`,
-		size: "2.01 MB",
-		title: "免安装版 · 64 位",
-		desc: "双击即用，自解压到 %LOCALAPPDATA%\\JiYuKiller，不写注册表、不留快捷方式",
-		arch: "x64",
+		size: "20.9 MiB",
+		title: "轻量便携版 · 64 位",
+		desc: "双击运行，自解压到用户数据目录，仍需本机已有 x64 .NET 10 Desktop Runtime。",
+		arch: "x64 · portable",
 	},
 	{
 		name: `JiYuKiller-${VER}-portable-x86.exe`,
-		size: "2.01 MB",
-		title: "免安装版 · 32 位",
-		desc: "同上，32 位系统使用",
-		arch: "x86",
+		size: "20.9 MiB",
+		title: "轻量便携版 · 32 位",
+		desc: "供 32 位 Windows 使用，仍需本机已有 x86 .NET 10 Desktop Runtime。",
+		arch: "x86 · portable",
 	},
 ];
 
 // 免 exe・免重启的脚本套件（S 模式 / 还原卡机房专用）
 const SCRIPTS = [
 	{
-		name: "JiYuKiller-Live.bat",
-		size: "911 B",
-		title: "双击即用（推荐）",
-		desc: "双击自动提权并打开图形界面：环境体检 / 本机防御 / 密码 / 扫描 / 极域指令，5 个页签",
-		tag: "启动器",
+		name: `JiYuKiller-S-Mode-${VER}.zip`,
+		size: "48.8 KiB",
+		title: "S 模式即时版 · 与主程序同为 3.7.1",
+		desc: "纯 PowerShell，无需 .NET 10。含 GUI/命令脚本、133 项自检、退出 S 模式辅助脚本与文档。修正 DMOC 消息、远程运行的真实学生端行为；10.2 密码以 zz 校验。",
+		tag: "S 模式整包",
 	},
 	{
-		name: "JiYuKiller-Live.ps1",
-		size: "67 KB",
-		title: "全部功能本体",
-		desc: "纯 PowerShell，不落地 exe、不改系统、不重启；含容器式窗口化与解开常见限制，v3.3 同步 Knock 学生端口令解密修复，也可命令行 -Action scan / shutdown 直接跑",
-		tag: "主脚本",
-	},
-	{
-		name: "JiYuKiller-SMode-Live-v3.3.0.zip",
-		size: "49 KB",
-		title: "打包下载（含文档）",
-		desc: "上面的脚本 + 自检脚本 + 两份说明文档 + LICENSE，整个目录拷到 U 盘就能用",
+		name: `JiYuKiller-${VER}-win-x64.zip`,
+		size: "80.9 MiB",
+		title: "主程序完整包（含 S 模式与报告）",
+		desc: "主程序、S 模式 3.7.1、帮助与真机报告、证据截图和校验清单。解压后可直接查看，不想装运行库请另下 full-x64。",
 		tag: "整包",
-	},
-	{
-		name: "Test-JiYuKiller-Live.ps1",
-		size: "18 KB",
-		title: "自检脚本（103 项）",
-		desc: "不信任现成脚本？自己跑一遍：语法、密码基准、极域包逐字节、UDP 回环、防御链路全验证",
-		tag: "可验证",
 	},
 ];
 
 // 镜像线路
 const MIRRORS = [
-	{ id: "github", name: "GitHub 原链", prefix: "https://github.com/Rb9-1376/JiYuKiller/releases/download/v3.3.0/", note: "官方源，国内通常很慢" },
-	{ id: "ghfast", name: "ghfast.top", prefix: "https://ghfast.top/https://github.com/Rb9-1376/JiYuKiller/releases/download/v3.3.0/", note: "公共加速，免登录" },
-	{ id: "ghproxy", name: "gh-proxy.com", prefix: "https://gh-proxy.com/https://github.com/Rb9-1376/JiYuKiller/releases/download/v3.3.0/", note: "公共加速，免登录" },
-	{ id: "ghpnet", name: "ghproxy.net", prefix: "https://ghproxy.net/https://github.com/Rb9-1376/JiYuKiller/releases/download/v3.3.0/", note: "公共加速，免登录" },
+	{ id: "github", name: "GitHub 官方直链", prefix: RELEASE, note: "官方源，国内速度视线路而定" },
+	{ id: "ghfast", name: "ghfast.top", prefix: `https://ghfast.top/${RELEASE}`, note: "公共加速，免登录，可用性不保证" },
+	{ id: "ghproxy", name: "gh-proxy.com", prefix: `https://gh-proxy.com/${RELEASE}`, note: "公共加速，免登录，可用性不保证" },
+	{ id: "ghpnet", name: "ghproxy.net", prefix: `https://ghproxy.net/${RELEASE}`, note: "公共加速，免登录，可用性不保证" },
 ];
 
 const pageTitle = "JiYuKiller 机房工具箱 · 下载中心";
@@ -85,14 +87,14 @@ const pageDesc =
 		<header class="jyk-hero">
 			<img
 				class="jyk-logo"
-				src={`${DIR}icon-512.png`}
+				src="/assets/downloads/jyukiller/icon-512.png"
 				alt="JiYuKiller 图标"
 				width="120"
 				height="120"
 			/>
 			<div>
 				<h1>JiYuKiller 机房工具箱</h1>
-				<p class="jyk-sub">v{VER} · 测试版（Beta） · 作者 Rb9-1376</p>
+				<p class="jyk-sub">v{VER} · 正式版 · 主程序与 S 模式版本完全同步 · 作者 Rb9-1376</p>
 				<p class="jyk-sub2">
 					反极域控制 · 四软件密码 · 局域网扫描 · 批量远控 · 单文件分发
 				</p>
@@ -100,9 +102,9 @@ const pageDesc =
 		</header>
 
 		<section class="jyk-tips">
-			<strong>下载慢？</strong>
-			本页对同源直链做了实时测速，加载完会显示当前实测速度；若直链仍慢，点「下载线路」切换任意镜像，
-			或用底部的 <code>download-fast.ps1</code> 分片并发下载（8 线程，通常比浏览器单线程快 2–5 倍）。
+			<strong>先选对包，再下载。</strong>
+			下面六个都是 <b>v3.7.1 正式版</b>。没有 .NET 的离线机房请直接选 <b>full-x64</b>（32 位系统选 full-x86）；
+			轻量包约 21 MB，但必须已有对应架构的 .NET 10 <b>Desktop Runtime</b>。下载线路可切换 GitHub 官方源或公共加速；第三方镜像可用性不作保证。
 		</section>
 
 		<h2>一、选择版本</h2>
@@ -131,7 +133,7 @@ const pageDesc =
 		<h2>二、下载线路（可切换）</h2>
 		<div class="jyk-lines" id="jyk-lines">
 			<button class="jyk-line is-active" data-idx="-1" type="button">
-				<span class="jyk-line-name">本站直链（推荐）</span>
+				<span class="jyk-line-name">GitHub 官方直链（推荐）</span>
 				<span class="jyk-line-speed" id="jyk-speed">测速中…</span>
 			</button>
 			{MIRRORS.map((m, i) => (
@@ -144,41 +146,39 @@ const pageDesc =
 			))}
 		</div>
 		<p class="jyk-hint" id="jyk-hint">
-			当前使用：本站直链（Vercel 边缘节点 + 长缓存，国内通常 1–10 MB/s）
+			当前使用：GitHub 官方直链。下方文件卡按钮随线路切换，复制链接使用当前所选线路。
 		</p>
 
 		<h2>三、机房批量部署</h2>
-		<pre class="jyk-code"><code>REM 1) 一台机器下载后放共享目录，其它机器从这里装（内网千兆秒装）
+		<pre class="jyk-code"><code>REM 1) 无 .NET 的 64 位机房：下载 full-x64.exe 后放共享目录，其它机器从内网复制
+JiYuKiller-{VER}-full-x64.exe --silent
+
+REM 2) 已部署 .NET 10 Desktop Runtime x64 时，可用约 21 MB 的 setup 包
 JiYuKiller-{VER}-setup-x64.exe --silent
 
-REM 2) 静默安装到默认目录 Program Files\JiYuKiller（支持 JYK_INSTALL_DIR 指定目录）
-JiYuKiller-{VER}-setup-x64.exe --silent
-
-REM 3) 卸载
+REM 3) 卸载（按实际安装方式使用卸载入口）
 "C:\Program Files\JiYuKiller\JiYuKiller.exe" --uninstall</code></pre>
 		<p class="jyk-hint">
 			机房带宽被几十台机器同时下载打满时，最省时间的做法是：<b>只让一台机器联网下载</b>，
 			放到教师机共享目录，其余机器走内网 SMB 拷贝（速度取决于交换机，通常 80–110 MB/s）。
 		</p>
 
-		<h2>四、分片加速下载脚本</h2>
+		<h2>四、.NET 运行库到底要不要装？</h2>
 		<p class="jyk-hint">
-			单线程被限速或高延迟链路下，用这个脚本开 8 个 Range 分片并发拉取，下完自动合并并校验 SHA256。
-		</p>
-		<p class="jyk-row">
-			<a class="jyk-btn jyk-primary" href={`${DIR}download-fast.ps1`} download>
-				下载 download-fast.ps1
-			</a>
-			<a class="jyk-btn" href={`${DIR}SHA256SUMS.txt`} download>
-				下载 SHA256SUMS.txt
-			</a>
+			.NET 是托管程序的<b>运行库，不是硬件驱动</b>。Windows 10 自带的 .NET Framework 4.x 不能代替本程序的 .NET 10。
+			<b>full-x64 / full-x86 把运行时随程序一起发布</b>，首次启动在本地解包，不依赖系统已安装的 dotnet，不需要运行库安装器；
+			代价是文件更大、首次解包与磁盘占用更高。低配机若磁盘紧张，也可联网到微软官方
+			<a href="https://dotnet.microsoft.com/download/dotnet/10.0" target="_blank" rel="noopener">.NET 10 下载页</a>
+			只安装对应架构的 <b>Desktop Runtime</b>（Windows x64 或 x86），再下轻量 setup/portable。
+			<b>不要误下 SDK、运行时或 ASP.NET Core Runtime 来替代 Desktop Runtime。</b>
+			S 模式是 PowerShell 脚本，不需要 .NET 10；它也不会绕过 Windows S 模式/WDAC 的应用限制。
 		</p>
 
-		<h2>五、S 模式 / 还原卡机房：免 exe・免重启</h2>
+		<h2>五、S 模式即时版 v{VER}：与主程序同版本、同密码验收口径</h2>
 		<p class="jyk-hint">
 			机房电脑开着 <b>S 模式</b>、装了<b>还原卡/冰点</b>、<b>重启就回滚</b>、装不了任何 exe ——
 			主程序在这类机器上根本跑不起来。这套脚本用系统自带的 PowerShell 干活：
-			<b>不落地 exe、不改系统策略、不重启</b>，双击就跑，重启被还原了下次再跑一遍即可。
+			<b>不落地 exe、不改系统策略、不重启</b>，双击脚本即可运行，重启被还原后下次再跑。
 		</p>
 		<div class="jyk-grid">
 			{SCRIPTS.map((s) => (
@@ -201,7 +201,7 @@ REM 3) 卸载
 				</article>
 			))}
 		</div>
-		<pre class="jyk-code"><code>REM 1) 双击（自动提权，打开 5 页签图形界面）
+		<pre class="jyk-code"><code>REM 1) 解压 S 模式整包后双击 JiYuKiller-Live.bat（脚本本体在同一目录）
 JiYuKiller-Live.bat
 
 REM 2) 只体检 / 预演 / 本机防御 / 密码 / 扫描
@@ -225,15 +225,17 @@ JiYuKiller-Live.bat -Action shutdown -TeacherIp 192.168.1.10 -Targets 192.168.1.
 			扫描与关机指令改到一台普通 Windows 电脑上跑。不会假装能用。
 		</p>
 		<p class="jyk-hint">
-			更细的原理、三种部署方式（U 盘 / 网络共享 / 教师机常驻）、参数表与 103 项测试证据，见文章
-			<a href="/posts/jyukiller-v3/">《JiYuKiller 机房工具箱 v3.0 测试版》</a>（第五节「机房里还有第二道门」）。
+			更细的原理、参数表与实测边界见
+			<a href="/posts/jyukiller-v3/">《JiYuKiller 机房工具箱 v3.7.1 正式版》</a>；封版自检 <b>133 通过 / 0 失败</b>。
+			新版修正了真实学生端的 DMOC 消息与远程运行封装，密码功能按权威 zz 摘要校验；黑屏/恢复未获真机确认，GUI 不提供按钮。
 		</p>
 
 		<h2>六、校验与安全提示</h2>
 		<p class="jyk-hint">
-			下载后建议核对哈希（PowerShell）：
-			<code>Get-FileHash .\JiYuKiller-{VER}-setup-x64.exe -Algorithm SHA256</code>，与
-			<a href={`${DIR}SHA256SUMS.txt`} download>SHA256SUMS.txt</a> 比对一致再运行。
+			下载后核对哈希（PowerShell）：
+			<code>Get-FileHash .\JiYuKiller-{VER}-full-x64.exe -Algorithm SHA256</code>，与发布附件
+			<a href={`${RELEASE}SHA256SUMS.txt`} download>SHA256SUMS.txt</a> 或发布说明中的六个二进制 SHA-256 比对一致再运行。
+			自包含 full 版的启动器在离线发射器层仍由同版 Boot 引导，但业务进程使用包内运行时，不查找系统 dotnet。
 		</p>
 		<p class="jyk-hint jyk-warn">
 			⚠ 本软件仅供<b>已获授权</b>的机房运维与网络安全教学测试环境使用。禁止未授权扫描/控制他人电脑、
@@ -248,8 +250,8 @@ JiYuKiller-Live.bat -Action shutdown -TeacherIp 192.168.1.10 -Targets 192.168.1.
 	</div>
 
 	<script>
-		const DIR = "/assets/downloads/jyukiller/";
-		const SAMPLE = "JiYuKiller-3.3.0-setup-x64.exe";
+		const DIR = "https://github.com/Rb9-1376/JiYuKiller/releases/download/v3.7.1/";
+		const SAMPLE = "JiYuKiller-3.7.1-portable-x64.exe";
 
 		async function measure(url: string): Promise<number> {
 			let best = 0;
@@ -308,7 +310,7 @@ JiYuKiller-Live.bat -Action shutdown -TeacherIp 192.168.1.10 -Targets 192.168.1.
 			const name = btn.querySelector(".jyk-line-name")?.textContent || "";
 			if (idx < 0) {
 				mirrorPrefix = "";
-				if (hint) hint.textContent = "当前使用：本站直链（Vercel 边缘节点 + 长缓存）";
+				if (hint) hint.textContent = "当前使用：GitHub 官方直链";
 			} else {
 				const el = btn.querySelector<HTMLElement>("[data-probe]");
 				mirrorPrefix = el?.dataset?.probe || "";
